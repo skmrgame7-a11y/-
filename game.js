@@ -1,3 +1,4 @@
+const APP_VERSION='0.3';document.getElementById('appVersion').textContent='ver.'+APP_VERSION;
 const $=id=>document.getElementById(id), range=n=>Array.from({length:n},(_,i)=>i), digits=range(9).map(i=>i+1), row=i=>Math.floor(i/9), col=i=>i%9, block=i=>Math.floor(row(i)/3)*3+Math.floor(col(i)/3), units=[...range(9).map(r=>range(9).map(c=>r*9+c)),...range(9).map(c=>range(9).map(r=>r*9+c)),...range(9).map(b=>range(9).map(k=>(Math.floor(b/3)*3+Math.floor(k/3))*9+b%3*3+k%3))], peers=range(81).map(i=>range(81).filter(j=>j!==i&&(row(i)===row(j)||col(i)===col(j)||block(i)===block(j))));
 const candidates=(a,i)=>digits.filter(n=>!peers[i].some(j=>a[j]===n));
 function count(a,limit=2){let best=-1,opts;for(let i=0;i<81;i++)if(!a[i]){let c=candidates(a,i);if(!c.length)return 0;if(best<0||c.length<opts.length){best=i;opts=c;if(c.length===1)break}}if(best<0)return 1;let total=0;for(const n of opts){a[best]=n;total+=count(a,limit-total);a[best]=0;if(total>=limit)break}return total}
